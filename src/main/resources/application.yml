@@ -1,0 +1,20 @@
+server:
+  port: ${SERVER_PORT:8104}
+spring:
+  application:
+    name: financial-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/financial_db}
+    username: ${DB_USER:barber}
+    password: ${DB_PASSWORD:barber}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  data.redis.host: ${REDIS_HOST:localhost}
+  rabbitmq.host: ${RABBIT_HOST:localhost}
+  security.oauth2.resourceserver.jwt.jwk-set-uri: ${JWK_SET_URI:http://localhost:8081/.well-known/jwks.json}
+management:
+  endpoints.web.exposure.include: health,info,prometheus
+  tracing.sampling.probability: ${TRACING_SAMPLE_RATE:1.0}
+  zipkin.tracing.endpoint: ${ZIPKIN_ENDPOINT:http://localhost:9411/api/v2/spans}
+springdoc.swagger-ui.path: /swagger-ui.html
