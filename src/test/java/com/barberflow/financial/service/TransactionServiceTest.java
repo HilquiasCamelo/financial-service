@@ -7,6 +7,7 @@ import com.barberflow.financial.event.DomainEventPublisher;
 import com.barberflow.financial.exception.ResourceNotFoundException;
 import com.barberflow.financial.mapper.TransactionMapper;
 import com.barberflow.financial.repository.TransactionRepository;
+import com.barberflow.financial.security.ResourceAccess;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -18,6 +19,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -29,13 +31,16 @@ class TransactionServiceTest {
   private TransactionMapper mapper;
   private DomainEventPublisher events;
   private TransactionService service;
+  private ResourceAccess access;
 
   @BeforeEach
   void setUp() {
     repository = mock(TransactionRepository.class);
     mapper = mock(TransactionMapper.class);
     events = mock(DomainEventPublisher.class);
-    service = new TransactionService(repository, mapper, events);
+    access = mock(ResourceAccess.class);
+    when(access.current()).thenReturn(new ResourceAccess.Principal(UUID.randomUUID(), "tenant-a", Set.of("SYSTEM_ADMIN")));
+    service = new TransactionService(repository, mapper, events, access);
   }
 
   @Test
